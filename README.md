@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Art of Being RuthIna
 
-## Getting Started
+A personalised, single-page birthday website (Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, Lucide).
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Import this repository in Vercel. No environment variables are needed. The page is fully static.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to put your content
 
-## Learn More
+All personal text lives in `/data`. Components never need editing for content.
 
-To learn more about Next.js, take a look at the following resources:
+| What | File | Notes |
+| --- | --- | --- |
+| Name, tagline, opening line, hero portrait, music path | `data/profile.ts` | Hero photo: `public/images/ruthina/hero.jpg`, then set `src` |
+| Nine personality qualities | `data/qualities.ts` | Rewrite in your own words |
+| Gallery photos, captions, dates, categories | `data/gallery.ts` | Photos go in `public/images/ruthina/` |
+| Beautiful Contradictions (teasing exhibits) | `data/contradictions.ts` | Swap in real inside jokes |
+| Notes from friends and family | `data/wishes.ts` | Only shown when `permissionToPublish: true` |
+| Hopes, prayers, future wishes, verse | `data/future.ts` | |
+| Your letter and voice note path | `data/letter.ts` | **Replace the draft letter with your own** |
+| Cake candles and final message | `data/finale.ts` | |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Assets still needed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `public/images/ruthina/hero.jpg` – a portrait (about 4:5).
+- `public/images/ruthina/gallery-01.jpg` … `gallery-12.jpg` – export around 1600px on the long side, JPG ~80% quality. Update `alt`, `shape`, and optionally `caption` / `date` for each.
+- `public/audio/music.mp3` – a romantic instrumental you are licensed to use.
+- `public/audio/voice-note.mp3` – your personal voice recording.
+- Your own letter text in `data/letter.ts`, and your name in its `signature`.
+- Friends' and family's messages (with their permission) in `data/wishes.ts`.
 
-## Deploy on Vercel
+Until they're added, photos show labelled placeholders and the audio controls show a gentle "unavailable" state instead of breaking.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Accessibility & motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Respects `prefers-reduced-motion` (Framer `MotionConfig reducedMotion="user"` plus CSS fallbacks).
+- Keyboard: every interaction is a real button; the gallery lightbox supports ←/→, Escape and traps focus.
+- Audio never autoplays. Playing the voice note pauses background music.
+
+## Later: online wish submissions
+
+`data/wishes.ts` exports a plain `Wish[]`. To collect notes online later, fetch rows with the same shape from Supabase in `components/sections/ThroughOthers.tsx` (keep the `permissionToPublish` filter).
