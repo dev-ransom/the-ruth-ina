@@ -54,20 +54,19 @@ export function SiteNav() {
     <>
       <motion.header
         initial={false}
-        animate={{ y: visible || open ? 0 : -96, opacity: visible || open ? 1 : 0 }}
+        animate={{ y: visible || open ? 0 : -80, opacity: visible || open ? 1 : 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-x-0 top-0 z-50"
         aria-hidden={!visible && !open}
         inert={!visible && !open}
       >
-        <nav aria-label="Sections" className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full border border-champagne/30 bg-ivory/80 px-3 py-2 shadow-soft backdrop-blur-md sm:mx-4 lg:mx-auto mx-3">
+        <nav aria-label="Sections" className="flex items-center justify-between border-b border-ink bg-ivory/95 px-3 py-1.5 backdrop-blur-sm sm:px-6">
           <button
             onClick={() => go("invitation")}
-            className="flex items-center gap-2 rounded-full px-2 py-1 font-serif text-lg italic text-wine"
+            className="px-1 py-1 font-masthead text-2xl leading-none text-ink"
           >
-            <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full border border-champagne/60 text-base not-italic">R</span>
-            <span className="hidden sm:inline">{profile.name}</span>
-            <span className="sr-only sm:hidden">Back to the invitation</span>
+            <span aria-hidden>{profile.frontPage.masthead}</span>
+            <span className="sr-only">Back to the front page</span>
           </button>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -77,11 +76,11 @@ export function SiteNav() {
                   onClick={() => go(s.id)}
                   aria-current={active === s.id ? "true" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2 text-[0.7rem] font-semibold tracking-[0.18em] uppercase transition-colors",
-                    active === s.id ? "bg-blush text-wine" : "text-ink-soft hover:text-wine",
+                    "px-2.5 py-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase transition-colors xl:px-3",
+                    active === s.id ? "text-wine underline decoration-2 underline-offset-[6px]" : "text-ink-soft hover:text-ink",
                   )}
                 >
-                  {s.label}
+                  {s.short}
                 </button>
               </li>
             ))}
@@ -91,7 +90,7 @@ export function SiteNav() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-11 w-11 place-items-center rounded-full text-wine lg:hidden"
+            className="grid h-11 w-11 place-items-center text-ink lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
@@ -109,7 +108,7 @@ export function SiteNav() {
             transition={{ duration: 0.3 }}
             className="paper fixed inset-0 z-40 flex flex-col justify-center px-8 lg:hidden"
           >
-            <p className="eyebrow mb-6 text-wine">Chapters</p>
+            <p className="kicker mb-4 border-t-4 border-ink pt-2 text-ink">In this edition</p>
             <ol className="space-y-1">
               {sections.map((s, i) => (
                 <motion.li
@@ -121,10 +120,10 @@ export function SiteNav() {
                   <button
                     onClick={() => go(s.id)}
                     aria-current={active === s.id ? "true" : undefined}
-                    className="flex w-full items-baseline gap-4 py-2 text-left"
+                    className="flex w-full items-baseline gap-4 border-b border-ink/15 py-2.5 text-left"
                   >
-                    <span className="w-6 font-serif text-sm italic text-champagne">{String(i + 1).padStart(2, "0")}</span>
-                    <span className={cn("font-serif text-3xl font-light", active === s.id ? "text-wine italic" : "text-ink")}>{s.label}</span>
+                    <span className={cn("flex-1 font-display text-[1.7rem] font-bold", active === s.id ? "text-wine" : "text-ink")}>{s.label}</span>
+                    <span className="kicker text-ink-soft">p. {i + 1}</span>
                   </button>
                 </motion.li>
               ))}

@@ -27,4 +27,20 @@ export const profile: Profile = {
   },
   musicSrc: "/audio/music.mp3",
   musicTitle: "A soft instrumental for her day",
+
+  // ── Front page of the newspaper ──────────────────────────────
+  frontPage: {
+    masthead: "The RuthIna Times",
+    edition: "Special Birthday Edition",
+    price: "Priceless",
+    headline: "Local Woman Makes the World a Little Softer Simply by Being in It",
+    standfirst:
+      "Friends confirm she is kind, brilliant, faithful, hilarious and occasionally impossible. Our reporters investigate.",
+    // ✎ Rewrite freely. Keep it to things that are true about her.
+    lead: [
+      "There are people who make the world a little softer simply by being in it. RuthIna is one of them, and on this day the paper has cleared every page to say so.",
+      "In this edition: a full profile of the woman herself, a photo desk of her best frames, an investigation into her beautiful contradictions, letters from the people who love her, a forecast for the year ahead, and a personal letter from her best friend.",
+    ],
+    photoCaption: "RuthIna, photographed being entirely herself.", // ✎ caption for the hero photo
+  },
 };

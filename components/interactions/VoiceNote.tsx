@@ -53,7 +53,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
     status === "playing" ? "Pause voice note" : status === "ended" ? "Play voice note again" : status === "paused" ? "Resume voice note" : "Play voice note";
 
   return (
-    <div className="rounded-xl border border-champagne/40 bg-ivory/70 p-4 sm:p-5">
+    <div className="border border-ink bg-ivory p-4 sm:p-5">
       <audio
         ref={audioRef}
         src={src}
@@ -72,7 +72,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
           disabled={status === "error"}
           aria-label={buttonLabel}
           className={cn(
-            "relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-wine text-ivory shadow-soft transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:bg-ink-soft/40",
+            "relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-wine text-ivory transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:bg-ink-soft/40",
           )}
         >
           {status === "idle" && <span aria-hidden className="absolute inset-0 rounded-full border border-wine/40 motion-safe:animate-ping" />}
@@ -80,7 +80,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.18em] text-wine uppercase">
+          <p className="flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-ink uppercase">
             <Mic aria-hidden className="h-3.5 w-3.5" />
             {label}
           </p>
@@ -94,7 +94,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
                     key={i}
                     className={cn(
                       "flex-1 rounded-full transition-colors duration-200",
-                      played ? "bg-wine" : "bg-rose/45",
+                      played ? "bg-wine" : "bg-ink/20",
                       status === "playing" && "motion-safe:animate-pulse",
                     )}
                     style={{ height: `${h * 100}%`, animationDelay: `${(i % 7) * 120}ms` }}

@@ -2,20 +2,26 @@
 
 /* ── Design tokens ─────────────────────────────────────────── */
 @theme {
-  --color-ivory: #fff9f5;
-  --color-blush: #f4e5e5;
-  --color-rose: #d9a6ad;
-  --color-wine: #804b59;
-  --color-wine-deep: #5e3441;
-  --color-champagne: #c9ad85;
-  --color-ink: #3a2a2f;
-  --color-ink-soft: #6b5559;
+  /* "The RuthIna Times": newsprint, ink, and one rose-red accent.
+     Token names are kept from v1 so components stay readable:
+     ivory = paper, blush = darker paper, wine = accent, wine-deep = ink panel,
+     champagne = rules and muted labels. */
+  --color-ivory: #f3eee4;
+  --color-blush: #e8e0d1;
+  --color-rose: #d98b8f;
+  --color-wine: #a8233a;
+  --color-wine-deep: #1c1819;
+  --color-champagne: #8a7f72;
+  --color-ink: #171415;
+  --color-ink-soft: #4a4442;
 
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-masthead: var(--font-masthead), "UnifrakturMaguntia", serif;
   --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(58 42 47 / 0.04), 0 12px 32px -12px rgb(58 42 47 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(58 42 47 / 0.05), 0 28px 60px -20px rgb(58 42 47 / 0.32);
+  --shadow-soft: 0 1px 0 rgb(23 20 21 / 0.08), 0 10px 24px -14px rgb(23 20 21 / 0.25);
+  --shadow-lift: 0 2px 0 rgb(23 20 21 / 0.06), 0 24px 48px -22px rgb(23 20 21 / 0.45);
 
   --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -45,17 +51,16 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.05;
+  opacity: 0.09;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Paper texture for letters, notes and placards */
 .paper {
-  background-color: #fffcf8;
+  background-color: #f8f4ec;
   background-image:
-    radial-gradient(circle at 20% 15%, rgb(201 173 133 / 0.08), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgb(217 166 173 / 0.1), transparent 50%),
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.35), transparent 45%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
@@ -77,7 +82,7 @@ body::after {
 }
 .on-dark :focus-visible,
 .on-dark:focus-visible {
-  outline-color: var(--color-champagne);
+  outline-color: var(--color-ivory);
 }
 
 .eyebrow {
@@ -90,7 +95,40 @@ body::after {
 
 .hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+  background: var(--color-ink);
+  opacity: 0.25;
+}
+
+/* Newspaper rules */
+.rule-double {
+  border-top: 3px double var(--color-ink);
+}
+.rule-thick {
+  border-top: 4px solid var(--color-ink);
+}
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.dropcap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4.2em;
+  line-height: 0.82;
+  padding: 0.06em 0.08em 0 0;
+  color: var(--color-wine);
+}
+.columns-news {
+  column-gap: 2rem;
+  column-rule: 1px solid rgb(23 20 21 / 0.18);
+}
+.halftone {
+  background-image: radial-gradient(rgb(23 20 21 / 0.22) 1px, transparent 1.2px);
+  background-size: 5px 5px;
 }
 
 .no-scrollbar::-webkit-scrollbar {

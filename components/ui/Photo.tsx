@@ -55,7 +55,7 @@ export function Photo({
         <Placeholder label={photo.placeholderLabel} failed={failed} quiet={quietPlaceholder} alt={photo.alt} />
       ) : (
         <>
-          {!loaded && <div aria-hidden className="absolute inset-0 animate-pulse bg-gradient-to-br from-blush to-ivory" />}
+          {!loaded && <div aria-hidden className="absolute inset-0 animate-pulse bg-blush" />}
           <Image
             src={photo.src!}
             alt={photo.alt}
@@ -92,12 +92,12 @@ function Placeholder({
     <div
       role="img"
       aria-label={`${alt} (photo placeholder)`}
-      className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_30%_20%,#fffaf6_0%,#f4e5e5_55%,#ead2d4_100%)] p-4 text-center"
+      className="halftone absolute inset-0 flex flex-col items-center justify-center gap-3 bg-blush p-4 text-center"
     >
       <svg
         aria-hidden
         viewBox="0 0 120 120"
-        className="absolute -right-6 -bottom-6 h-2/3 max-h-56 text-rose/50"
+        className="absolute -right-6 -bottom-6 h-2/3 max-h-56 text-ink/15"
         fill="none"
         stroke="currentColor"
         strokeWidth="0.8"
@@ -109,12 +109,12 @@ function Placeholder({
         <circle cx="34" cy="24" r="6" />
         <circle cx="34" cy="24" r="2" />
       </svg>
-      <ImageIcon aria-hidden className="relative h-5 w-5 text-wine/50" strokeWidth={1.25} />
+      <ImageIcon aria-hidden className="relative h-5 w-5 text-ink/60" strokeWidth={1.25} />
       {!quiet && (
-        <p className="relative font-serif text-sm italic leading-snug text-wine/80">
+        <p className="relative bg-ivory px-3 py-1.5 font-serif text-sm italic leading-snug text-ink">
           {failed ? "Photo couldn't load" : "Photo to come"}
           {label && (
-            <span className="mt-1 block font-sans text-[0.62rem] not-italic tracking-[0.14em] text-ink-soft uppercase">
+            <span className="mt-0.5 block font-sans text-[0.62rem] not-italic tracking-[0.14em] text-ink-soft uppercase">
               {label}
             </span>
           )}

@@ -1,12 +1,12 @@
 import { profile } from "@/data/profile";
-import { Flourish } from "@/components/ui/Flourish";
 
 export function Footer() {
   return (
     <footer className="bg-ivory px-6 pt-10 pb-28 text-center">
-      <Flourish className="mx-auto" />
-      <p className="mt-4 font-serif text-lg italic text-wine">{profile.siteTitle}</p>
-      <p className="mt-1 text-xs tracking-[0.2em] text-ink-soft uppercase">Made with love · {profile.birthday}</p>
+      <div className="mx-auto max-w-6xl border-t-4 border-ink pt-4">
+        <p className="font-masthead text-3xl text-ink">{profile.frontPage.masthead}</p>
+        <p className="mt-1 kicker text-ink-soft">Printed with love · {profile.birthday} · One copy only</p>
+      </div>
     </footer>
   );
 }

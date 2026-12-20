@@ -71,11 +71,11 @@ export function MusicPlayer() {
         aria-label={label}
         title={status === "unavailable" ? "The music file hasn't been added yet" : profile.musicTitle}
         className={cn(
-          "group flex h-12 items-center gap-3 rounded-full border border-champagne/50 bg-ivory/90 px-2 sm:pr-4 sm:pl-3 text-wine shadow-lift backdrop-blur-md transition-all",
-          "hover:border-wine/40 disabled:cursor-not-allowed disabled:opacity-70",
+          "group flex h-12 items-center gap-3 border border-ink bg-ivory px-2 text-ink shadow-[3px_3px_0_var(--color-ink)] transition-all sm:pr-4 sm:pl-2",
+          "hover:bg-blush disabled:cursor-not-allowed disabled:opacity-70",
         )}
       >
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-blush">
+        <span className="grid h-8 w-8 place-items-center bg-ink text-ivory">
           {status === "unavailable" ? (
             <VolumeX aria-hidden className="h-4 w-4" />
           ) : playing ? (
@@ -104,7 +104,7 @@ function Equalizer({ active }: { active: boolean }) {
       {[0.9, 0.5, 1, 0.65].map((h, i) => (
         <span
           key={i}
-          className="w-[2px] rounded-full bg-wine/70 transition-[height] duration-300"
+          className="w-[2px] rounded-full bg-ink/70 transition-[height] duration-300"
           style={{
             height: active ? `${h * 100}%` : "25%",
             animation: active ? `eq 1.${i + 1}s ease-in-out ${i * 0.15}s infinite alternate` : "none",

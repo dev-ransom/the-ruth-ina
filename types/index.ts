@@ -29,6 +29,16 @@ export interface Profile {
   /** Romantic instrumental. Must be licensed or your own. `null` hides the music button. */
   musicSrc: string | null;
   musicTitle: string;
+  /** Front page of "The RuthIna Times". */
+  frontPage: {
+    masthead: string;
+    edition: string;
+    price: string;
+    headline: string;
+    standfirst: string;
+    lead: string[];
+    photoCaption: string;
+  };
 }
 
 export interface Quality {

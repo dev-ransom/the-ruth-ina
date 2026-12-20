@@ -7,7 +7,7 @@ import { finale } from "@/data/finale";
 import { cn, scrollToSection } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const PETAL_COLORS = ["#d9a6ad", "#f4e5e5", "#c9ad85", "#e9c3c8", "#804b59"];
+const PETAL_COLORS = ["#a8233a", "#171415", "#f8f4ec", "#d98b8f", "#e8e0d1"];
 
 function Petals() {
   const petals = useMemo(
@@ -38,7 +38,7 @@ function Petals() {
             width: p.size,
             height: p.size * (p.round ? 1 : 1.4),
             background: p.color,
-            borderRadius: p.round ? "50% 0 50% 50%" : "60% 40% 60% 40%",
+            borderRadius: p.round ? "1px" : "50% 0 50% 50%",
             opacity: 0.85,
           }}
           initial={{ y: "-10vh", x: 0, rotate: 0, opacity: 0 }}
@@ -112,17 +112,16 @@ export function Finale() {
     <section
       id="finale"
       aria-labelledby="finale-title"
-      className="relative scroll-mt-20 overflow-hidden bg-[radial-gradient(ellipse_70%_60%_at_50%_60%,#f4e5e5_0%,#fff9f5_75%)] px-5 py-24 outline-none sm:px-8 lg:py-32"
+      className="relative scroll-mt-16 overflow-hidden px-4 py-20 outline-none sm:px-8 lg:py-28"
     >
       {allOut && !reduce && <Petals key={round} />}
 
-      <div className="relative mx-auto max-w-3xl text-center">
+      <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           id="finale-title"
-          index="VII."
-          eyebrow="The finale"
-          align="center"
-          title={<>Make a <em className="text-wine">Wish</em></>}
+          index="Page 8"
+          eyebrow="Late edition"
+          title="Stop the Presses: Make a Wish"
           intro={finale.prompt}
         />
 
@@ -142,37 +141,37 @@ export function Finale() {
           </div>
 
           {/* top tier */}
-          <div aria-hidden className="relative -mt-1 h-20 w-52 rounded-t-2xl rounded-b-md bg-gradient-to-b from-ivory to-blush shadow-soft sm:w-60">
-            <div className="absolute inset-x-0 top-0 h-6 rounded-t-2xl bg-[#fffdfb]" />
-            <svg viewBox="0 0 240 24" preserveAspectRatio="none" className="absolute inset-x-0 top-4 h-6 w-full text-rose">
+          <div aria-hidden className="relative -mt-1 h-20 w-52 rounded-t-xl rounded-b-sm border border-ink/15 bg-gradient-to-b from-[#fbf8f2] to-blush sm:w-60">
+            <div className="absolute inset-x-0 top-0 h-6 rounded-t-xl bg-[#fffdf9]" />
+            <svg viewBox="0 0 240 24" preserveAspectRatio="none" className="absolute inset-x-0 top-4 h-6 w-full text-wine">
               <path d="M0 0h240v6c-8 0-8 12-16 12s-8-10-16-10-8 14-16 14-8-12-16-12-8 8-16 8-8-12-16-12-8 16-16 16-8-14-16-14-8 10-16 10-8-12-16-12-8 14-16 14-8-10-16-10-8 12-16 12-8-8-16-8V0Z" fill="currentColor" />
             </svg>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-3">
-              {Array.from({ length: 7 }, (_, i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-champagne" />)}
+              {Array.from({ length: 7 }, (_, i) => <span key={i} className="h-1.5 w-1.5 rounded-full bg-ink/60" />)}
             </div>
           </div>
           {/* bottom tier */}
-          <div aria-hidden className="relative h-24 w-72 rounded-t-xl rounded-b-md bg-gradient-to-b from-blush to-[#ecd3d6] shadow-lift sm:w-80">
-            <div className="absolute inset-x-0 top-0 h-5 rounded-t-xl bg-ivory" />
-            <svg viewBox="0 0 320 24" preserveAspectRatio="none" className="absolute inset-x-0 top-3 h-6 w-full text-ivory">
+          <div aria-hidden className="relative h-24 w-72 rounded-t-lg rounded-b-sm border border-ink/15 bg-gradient-to-b from-[#f6f0e5] to-[#e3d8c4] shadow-lift sm:w-80">
+            <div className="absolute inset-x-0 top-0 h-5 rounded-t-lg bg-[#fffdf9]" />
+            <svg viewBox="0 0 320 24" preserveAspectRatio="none" className="absolute inset-x-0 top-3 h-6 w-full text-[#fffdf9]">
               <path d="M0 0h320v4c-10 0-10 14-20 14s-10-10-20-10-10 16-20 16-10-12-20-12-10 8-20 8-10-14-20-14-10 12-20 12-10-10-20-10-10 14-20 14-10-12-20-12-10 10-20 10-10-14-20-14-10 12-20 12-10-8-20-8-10 12-20 12-10-10-20-10V0Z" fill="currentColor" />
             </svg>
-            <p className="absolute inset-x-0 bottom-4 font-serif text-xl text-wine italic">RuthIna</p>
+            <p className="absolute inset-x-0 bottom-3 text-center font-masthead text-2xl text-wine">RuthIna</p>
           </div>
           {/* stand */}
-          <div aria-hidden className="h-3 w-80 rounded-full bg-gradient-to-b from-champagne/80 to-champagne shadow-soft sm:w-96" />
-          <div aria-hidden className="h-8 w-4 bg-gradient-to-b from-champagne to-champagne/70" />
-          <div aria-hidden className="h-2 w-28 rounded-full bg-champagne/80" />
+          <div aria-hidden className="h-2.5 w-80 bg-ink sm:w-96" />
+          <div aria-hidden className="h-8 w-3 bg-ink" />
+          <div aria-hidden className="h-2 w-28 bg-ink" />
         </div>
 
-        <div className="mt-10 min-h-[11rem]" aria-live="polite">
+        <div className="mt-10 min-h-[11rem] text-center" aria-live="polite">
           <AnimatePresence mode="wait">
             {!allOut ? (
               <motion.div key="prompt" exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
                 <p className="text-sm text-ink-soft">Tap each flame, or blow them all out at once.</p>
                 <button
                   onClick={blowAll}
-                  className="inline-flex items-center gap-2 rounded-full bg-wine px-6 py-3 text-[0.7rem] font-semibold tracking-[0.2em] text-ivory uppercase shadow-soft transition-colors hover:bg-wine-deep"
+                  className="inline-flex items-center gap-2 bg-ink px-6 py-3.5 text-[0.72rem] font-bold tracking-[0.16em] text-ivory uppercase transition-colors hover:bg-wine"
                 >
                   <Wind aria-hidden className="h-4 w-4" />
                   Blow out the candles
@@ -185,22 +184,23 @@ export function Finale() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="font-serif text-5xl leading-none font-light text-wine sm:text-7xl">{finale.message}</p>
-                <p className="mx-auto mt-5 max-w-md text-[0.98rem] leading-relaxed text-ink-soft">{finale.subMessage}</p>
+                <p className="kicker text-wine">Extra! Extra!</p>
+                <p className="mx-auto mt-2 max-w-3xl border-y-4 border-ink py-4 font-display text-5xl leading-none font-black text-ink sm:text-7xl">{finale.message}</p>
+                <p className="mx-auto mt-5 max-w-lg font-serif text-xl leading-relaxed text-ink-soft italic">{finale.subMessage}</p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <button
                     onClick={relight}
-                    className="inline-flex items-center gap-2 rounded-full border border-wine/30 px-5 py-2.5 text-[0.7rem] font-semibold tracking-[0.2em] text-wine uppercase transition-colors hover:bg-wine hover:text-ivory"
+                    className="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.16em] text-ink uppercase transition-colors hover:bg-ink hover:text-ivory"
                   >
                     <Flame aria-hidden className="h-3.5 w-3.5" />
                     Light them again
                   </button>
                   <button
                     onClick={() => scrollToSection("invitation")}
-                    className="inline-flex items-center gap-2 rounded-full bg-wine px-5 py-2.5 text-[0.7rem] font-semibold tracking-[0.2em] text-ivory uppercase shadow-soft transition-colors hover:bg-wine-deep"
+                    className="inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.16em] text-ivory uppercase transition-colors hover:bg-wine"
                   >
                     <ArrowUp aria-hidden className="h-3.5 w-3.5" />
-                    Back to the beginning
+                    Back to the front page
                   </button>
                 </div>
               </motion.div>

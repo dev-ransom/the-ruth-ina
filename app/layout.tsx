@@ -1,13 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Manrope, Newsreader, Playfair_Display, UnifrakturMaguntia } from "next/font/google";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Body text: a newspaper serif.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Headlines: high-contrast display serif.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Masthead only.
+const masthead = UnifrakturMaguntia({
+  variable: "--font-masthead",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -30,14 +48,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF9F5",
+  themeColor: "#F3EEE4",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} antialiased`}>
+    <html lang="en" className={`${newsreader.variable} ${playfair.variable} ${masthead.variable} ${manrope.variable} antialiased`}>
       <body>
         <a
           href="#art-of-being"

@@ -78,7 +78,7 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="on-dark fixed inset-0 z-[65] flex flex-col bg-[#2a1d21]/95 backdrop-blur-sm"
+          className="on-dark fixed inset-0 z-[65] flex flex-col bg-[#141112]/95 backdrop-blur-sm"
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
           <div className="flex items-center justify-between px-4 py-3 text-ivory/80 sm:px-6">
@@ -119,8 +119,8 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                   )}
                 </div>
                 <figcaption className="mt-4 max-w-xl px-4 text-center text-ivory">
-                  <p className="eyebrow text-champagne">{item.category}</p>
-                  {item.caption && <p className="mt-2 font-serif text-xl italic">{item.caption}</p>}
+                  <p className="kicker text-ivory/70">{item.category}</p>
+                  {item.caption && <p className="mt-2 font-serif text-xl">{item.caption}</p>}
                   {item.date && <p className="mt-1 text-xs text-ivory/60">{item.date}</p>}
                 </figcaption>
               </motion.figure>

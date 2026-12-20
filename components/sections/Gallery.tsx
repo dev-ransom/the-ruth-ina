@@ -19,14 +19,14 @@ export function Gallery() {
   const filters: Filter[] = ["All", ...galleryCategories.filter((c) => gallery.some((g) => g.category === c))];
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="relative scroll-mt-20 bg-blush/60 px-5 py-24 outline-none sm:px-8 lg:py-36">
+    <section id="gallery" aria-labelledby="gallery-title" className="relative scroll-mt-16 bg-blush px-4 py-20 outline-none sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="gallery-title"
-          index="II."
-          eyebrow="A collection"
-          title={<>The Gallery <em className="text-wine">of Her</em></>}
-          intro="Moments worth framing. Choose a room, then open any photograph to see it in full."
+          index="Page 3"
+          eyebrow="Photo desk"
+          title="The Gallery of Her"
+          intro="The photo desk has been working overtime. Pick a section, then open any frame to see it in full."
         />
 
         {/* Filters */}
@@ -37,8 +37,8 @@ export function Gallery() {
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
               className={cn(
-                "shrink-0 rounded-full border px-4 py-2.5 text-[0.78rem] font-medium whitespace-nowrap transition-colors",
-                filter === f ? "border-wine bg-wine text-ivory" : "border-champagne/60 bg-ivory/60 text-ink-soft hover:border-wine/50 hover:text-wine",
+                "shrink-0 border px-4 py-2.5 text-[0.72rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase transition-colors",
+                filter === f ? "border-ink bg-ink text-ivory" : "border-ink/40 bg-ivory text-ink hover:border-ink",
               )}
             >
               {f}
@@ -64,7 +64,7 @@ export function Gallery() {
                   <figure>
                     <button
                       onClick={() => setOpen(i)}
-                      className="group relative block w-full overflow-hidden rounded-sm text-left shadow-soft"
+                      className="group relative block w-full overflow-hidden border border-ink bg-ivory p-1.5 text-left"
                       aria-label={`Open photograph: ${item.caption ?? item.photo.alt}`}
                     >
                       <Photo
@@ -72,16 +72,14 @@ export function Gallery() {
                         sizes="(min-width: 768px) 33vw, 50vw"
                         className="transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
                       />
-                      <span aria-hidden className="absolute top-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-ivory/80 text-wine opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <span aria-hidden className="absolute top-3 right-3 grid h-8 w-8 place-items-center bg-ivory text-ink opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                         <Expand className="h-3.5 w-3.5" />
                       </span>
                     </button>
-                    {(item.caption || item.date) && (
-                      <figcaption className="mt-2 px-0.5">
-                        {item.caption && <span className="block font-serif text-base leading-snug italic text-ink">{item.caption}</span>}
-                        {item.date && <span className="text-[0.7rem] tracking-wider text-ink-soft uppercase">{item.date}</span>}
-                      </figcaption>
-                    )}
+                    <figcaption className="mt-1.5 border-b border-ink/20 pb-2 font-serif text-[0.92rem] leading-snug text-ink">
+                      {item.caption ?? <span className="text-ink-soft italic">{item.category}</span>}
+                      {item.date && <span className="kicker ml-2 text-ink-soft">{item.date}</span>}
+                    </figcaption>
                   </figure>
                 </motion.li>
               ))}

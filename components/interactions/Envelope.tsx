@@ -25,7 +25,7 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
     <div className={cn("relative w-[min(88vw,340px)]", className)} style={{ perspective: 1200 }}>
       <div className="relative aspect-[17/11]">
         {/* back of envelope */}
-        <div className="absolute inset-0 rounded-md bg-[#efdcd7] shadow-lift" />
+        <div className="absolute inset-0 rounded-[3px] bg-[#e2d9c7] shadow-lift" />
 
         {/* the card */}
         <motion.div
@@ -35,7 +35,7 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
             y: { duration: 1.1, delay: open ? 0.55 : 0, ease: [0.22, 1, 0.36, 1] },
             zIndex: { delay: open ? 1.25 : 0 },
           }}
-          className="paper absolute inset-x-3 top-3 bottom-3 rounded-sm border border-champagne/40 shadow-soft"
+          className="paper absolute inset-x-3 top-3 bottom-3 rounded-sm border border-ink/20 shadow-soft"
           inert={!open}
         >
           <motion.div
@@ -51,20 +51,20 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
         {/* front pocket */}
         <div
           aria-hidden
-          className="absolute inset-0 z-20 rounded-md bg-[#f6e8e4]"
+          className="absolute inset-0 z-20 rounded-[3px] bg-[#f1ebdf]"
           style={{ clipPath: "polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)" }}
         />
         <div
           aria-hidden
-          className="absolute inset-0 z-20 rounded-md"
+          className="absolute inset-0 z-20 rounded-[3px]"
           style={{
             clipPath: "polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%)",
-            background: "linear-gradient(160deg, rgb(255 255 255 / 0.35), transparent 45%), linear-gradient(to top, rgb(128 75 89 / 0.06), transparent)",
+            background: "linear-gradient(160deg, rgb(255 255 255 / 0.35), transparent 45%), linear-gradient(to top, rgb(23 20 21 / 0.05), transparent)",
           }}
         />
 
         {address && (
-          <p aria-hidden className="absolute inset-x-0 bottom-[9%] z-20 text-center font-serif text-lg text-wine/80 italic">
+          <p aria-hidden className="absolute inset-x-0 bottom-[9%] z-20 text-center font-serif text-lg text-ink/80 italic">
             {address}
           </p>
         )}
@@ -78,8 +78,8 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
           className="absolute inset-x-0 top-0 h-[62%] origin-top"
           style={{ transformStyle: "preserve-3d" }}
         >
-          <div className="absolute inset-0 bg-[#f1ded9]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", backfaceVisibility: "hidden" }} />
-          <div className="absolute inset-0 bg-[#e8d0cb]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }} />
+          <div className="absolute inset-0 bg-[#ebe3d3]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", backfaceVisibility: "hidden" }} />
+          <div className="absolute inset-0 bg-[#ddd3bf]" style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)", transform: "rotateX(180deg)", backfaceVisibility: "hidden" }} />
         </motion.div>
 
         {/* wax seal */}
@@ -95,7 +95,7 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
           transition={{ duration: 0.4 }}
           className={cn(
             "absolute top-[62%] left-1/2 z-40 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full",
-            "bg-[radial-gradient(circle_at_35%_30%,#a3606f,#804b59_55%,#5e3441)] font-serif text-2xl text-ivory italic shadow-[0_6px_16px_-4px_rgb(94_52_65/0.6),inset_0_-3px_6px_rgb(0_0_0/0.2),inset_0_2px_3px_rgb(255_255_255/0.25)]",
+            "bg-[radial-gradient(circle_at_35%_30%,#cf4a5f,#a8233a_55%,#6e1224)] font-masthead text-3xl text-ivory shadow-[0_6px_16px_-4px_rgb(110_18_36/0.6),inset_0_-3px_6px_rgb(0_0_0/0.2),inset_0_2px_3px_rgb(255_255_255/0.25)]",
             open && "pointer-events-none",
           )}
         >

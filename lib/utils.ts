@@ -15,14 +15,14 @@ export function scrollToSection(id: string) {
 }
 
 export const sections = [
-  { id: "invitation", label: "Invitation" },
-  { id: "art-of-being", label: "The Art of Her" },
-  { id: "gallery", label: "Gallery" },
-  { id: "contradictions", label: "Contradictions" },
-  { id: "others", label: "Others" },
-  { id: "possibilities", label: "Possibilities" },
-  { id: "letter", label: "Letter" },
-  { id: "finale", label: "Finale" },
+  { id: "invitation", label: "Front page", short: "Front" },
+  { id: "art-of-being", label: "The profile", short: "Profile" },
+  { id: "gallery", label: "Photo desk", short: "Photos" },
+  { id: "contradictions", label: "Investigations", short: "Investigations" },
+  { id: "others", label: "Letters to the editor", short: "Letters" },
+  { id: "possibilities", label: "The forecast", short: "Forecast" },
+  { id: "letter", label: "A letter from me", short: "My letter" },
+  { id: "finale", label: "Late edition", short: "Late edition" },
 ] as const;
 
 export function formatTime(seconds: number) {
