@@ -46,7 +46,7 @@ export function Photo({
   return (
     <div
       className={cn(
-        "overflow-hidden bg-blush",
+        "overflow-hidden bg-paper-dark",
         fit === "shape" ? cn("relative", aspect[photo.shape]) : "absolute inset-0",
         className,
       )}
@@ -55,7 +55,7 @@ export function Photo({
         <Placeholder label={photo.placeholderLabel} failed={failed} quiet={quietPlaceholder} alt={photo.alt} />
       ) : (
         <>
-          {!loaded && <div aria-hidden className="absolute inset-0 animate-pulse bg-blush" />}
+          {!loaded && <div aria-hidden className="absolute inset-0 animate-pulse bg-paper-dark" />}
           <Image
             src={photo.src!}
             alt={photo.alt}
@@ -92,32 +92,14 @@ function Placeholder({
     <div
       role="img"
       aria-label={`${alt} (photo placeholder)`}
-      className="halftone absolute inset-0 flex flex-col items-center justify-center gap-3 bg-blush p-4 text-center"
+      className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[linear-gradient(160deg,#e9e2d6_0%,#d9cfbf_100%)] p-3 text-center"
     >
-      <svg
-        aria-hidden
-        viewBox="0 0 120 120"
-        className="absolute -right-6 -bottom-6 h-2/3 max-h-56 text-ink/15"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.8"
-      >
-        <path d="M60 118C58 92 52 70 34 52" />
-        <path d="M44 62c-14-2-22-12-24-24 12 0 22 8 24 24Z" />
-        <path d="M52 78c-2-14 4-26 16-32 2 12-4 24-16 32Z" />
-        <path d="M34 52c-4-10-2-20 6-26 4 10 2 20-6 26Z" />
-        <circle cx="34" cy="24" r="6" />
-        <circle cx="34" cy="24" r="2" />
-      </svg>
-      <ImageIcon aria-hidden className="relative h-5 w-5 text-ink/60" strokeWidth={1.25} />
+      <span aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_25%,rgb(255_255_255/0.5),transparent_60%)]" />
+      <ImageIcon aria-hidden className="relative h-5 w-5 text-ink/45" strokeWidth={1.25} />
       {!quiet && (
-        <p className="relative bg-ivory px-3 py-1.5 font-serif text-sm italic leading-snug text-ink">
-          {failed ? "Photo couldn't load" : "Photo to come"}
-          {label && (
-            <span className="mt-0.5 block font-sans text-[0.62rem] not-italic tracking-[0.14em] text-ink-soft uppercase">
-              {label}
-            </span>
-          )}
+        <p className="relative font-type text-[0.7rem] leading-snug text-ink/70">
+          {failed ? "photo couldn't load" : "photo to come"}
+          {label && <span className="mt-0.5 block text-ink/50">{label}</span>}
         </p>
       )}
     </div>

@@ -1,29 +1,32 @@
 @import "tailwindcss";
 
-/* ── Design tokens ─────────────────────────────────────────── */
+/* ── Design tokens: a well-loved scrapbook ─────────────────────
+   paper   = the album page          card  = white photo/note card
+   kraft   = brown craft paper       ink   = pen ink (warm black)
+   pen     = red-brown accent pen    tapes = washi tape colours   */
 @theme {
-  /* "The RuthIna Times": newsprint, ink, and one rose-red accent.
-     Token names are kept from v1 so components stay readable:
-     ivory = paper, blush = darker paper, wine = accent, wine-deep = ink panel,
-     champagne = rules and muted labels. */
-  --color-ivory: #f3eee4;
-  --color-blush: #e8e0d1;
-  --color-rose: #d98b8f;
-  --color-wine: #a8233a;
-  --color-wine-deep: #1c1819;
-  --color-champagne: #8a7f72;
-  --color-ink: #171415;
-  --color-ink-soft: #4a4442;
+  --color-paper: #f3ecdf;
+  --color-paper-dark: #e8dfcd;
+  --color-card: #fffdf8;
+  --color-kraft: #c7a57a;
+  --color-kraft-dark: #9c7a52;
+  --color-ink: #2b2420;
+  --color-ink-soft: #5e534b;
+  --color-pen: #9e3b3b;
+  --color-note: #f7e7a6;
+  --color-tape-rose: #e3b5b8;
+  --color-tape-sage: #b8c4a8;
+  --color-tape-mustard: #e2c27d;
+  --color-tape-sky: #b6cbd6;
 
+  --font-hand: var(--font-caveat), "Caveat", cursive;
+  --font-type: var(--font-courier), "Courier Prime", ui-monospace, monospace;
   --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
-  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
-  --font-masthead: var(--font-masthead), "UnifrakturMaguntia", serif;
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-newsreader), "Newsreader", Georgia, serif;
 
-  --shadow-soft: 0 1px 0 rgb(23 20 21 / 0.08), 0 10px 24px -14px rgb(23 20 21 / 0.25);
-  --shadow-lift: 0 2px 0 rgb(23 20 21 / 0.06), 0 24px 48px -22px rgb(23 20 21 / 0.45);
-
-  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-photo: 0 1px 1px rgb(43 36 32 / 0.12), 0 8px 18px -6px rgb(43 36 32 / 0.35);
+  --shadow-lift: 0 2px 2px rgb(43 36 32 / 0.1), 0 22px 40px -14px rgb(43 36 32 / 0.45);
+  --shadow-note: 0 1px 1px rgb(43 36 32 / 0.1), 0 10px 14px -8px rgb(43 36 32 / 0.4);
 }
 
 html {
@@ -32,103 +35,83 @@ html {
 }
 
 body {
-  background: var(--color-ivory);
+  background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   overflow-x: clip;
-  text-rendering: optimizeLegibility;
+  /* fibrous album paper */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.26 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: var(--color-rose);
+  background: var(--color-tape-mustard);
   color: var(--color-ink);
 }
 
-/* Understated film grain across the whole site */
+/* Faint film grain over everything */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.09;
+  opacity: 0.06;
   mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Paper texture for letters, notes and placards */
+/* Plain card stock for photos, notes, letters */
 .paper {
-  background-color: #f8f4ec;
+  background-color: var(--color-card);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Kraft paper */
+.kraft {
+  background-color: var(--color-kraft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
+}
+
+/* Notebook paper: blue lines and a red margin */
+.notebook {
+  background-color: var(--color-card);
   background-image:
-    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.35), transparent 45%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    linear-gradient(90deg, transparent 2.6rem, rgb(158 59 59 / 0.35) 2.6rem, rgb(158 59 59 / 0.35) calc(2.6rem + 1px), transparent calc(2.6rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line, 2rem) - 1px), rgb(110 150 180 / 0.3) calc(var(--line, 2rem) - 1px), rgb(110 150 180 / 0.3) var(--line, 2rem));
+  background-position: 0 var(--line-offset, 1.25rem);
 }
 
-.lined {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(2rem - 1px),
-    rgb(128 75 89 / 0.08) calc(2rem - 1px),
-    rgb(128 75 89 / 0.08) 2rem
-  );
+/* Dot-grid journal paper */
+.dotgrid {
+  background-color: var(--color-card);
+  background-image: radial-gradient(rgb(43 36 32 / 0.18) 1px, transparent 1.3px);
+  background-size: 18px 18px;
 }
 
-/* Accessible, visible focus everywhere */
+/* Torn top/bottom edges (apply to a block) */
+.torn {
+  clip-path: polygon(0% 3%, 4% 0%, 9% 2.5%, 14% 0.5%, 20% 3%, 26% 0%, 31% 2%, 37% 0.5%, 43% 3%, 49% 0%, 55% 2.5%, 61% 0.5%, 67% 3%, 73% 0%, 79% 2%, 85% 0.5%, 91% 3%, 96% 0%, 100% 2%, 100% 97%, 95% 100%, 90% 97.5%, 84% 99.5%, 78% 97%, 72% 100%, 66% 98%, 60% 99.5%, 54% 97%, 48% 100%, 42% 97.5%, 36% 99.5%, 30% 97%, 24% 100%, 18% 98%, 12% 99.5%, 6% 97%, 0% 99%);
+}
+.torn-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 95% 100%, 89% 94%, 83% 99%, 77% 93%, 71% 100%, 65% 95%, 59% 99%, 53% 93%, 47% 100%, 41% 94%, 35% 99%, 29% 93%, 23% 100%, 17% 95%, 11% 99%, 5% 93%, 0 98%);
+}
+
+/* Visible focus everywhere */
 :focus-visible {
-  outline: 2px solid var(--color-wine);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px dashed var(--color-pen);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 .on-dark :focus-visible,
 .on-dark:focus-visible {
-  outline-color: var(--color-ivory);
+  outline-color: var(--color-card);
 }
 
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.7rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.hairline {
-  height: 1px;
-  background: var(--color-ink);
-  opacity: 0.25;
-}
-
-/* Newspaper rules */
-.rule-double {
-  border-top: 3px double var(--color-ink);
-}
-.rule-thick {
-  border-top: 4px solid var(--color-ink);
-}
-.kicker {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.dropcap::first-letter {
-  float: left;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 4.2em;
-  line-height: 0.82;
-  padding: 0.06em 0.08em 0 0;
-  color: var(--color-wine);
-}
-.columns-news {
-  column-gap: 2rem;
-  column-rule: 1px solid rgb(23 20 21 / 0.18);
-}
-.halftone {
-  background-image: radial-gradient(rgb(23 20 21 / 0.22) 1px, transparent 1.2px);
-  background-size: 5px 5px;
+/* Typewritten label */
+.typed {
+  font-family: var(--font-type);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
 }
 
 .no-scrollbar::-webkit-scrollbar {

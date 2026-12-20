@@ -1,125 +1,138 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import { profile } from "@/data/profile";
-import { scrollToSection, sections } from "@/lib/utils";
-import { Photo } from "@/components/ui/Photo";
+import { scrollToSection } from "@/lib/utils";
+import { Arrow, Heart, Note, Polaroid, Tape } from "@/components/ui/Scrap";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const fp = profile.frontPage;
 
-/** Section 1: the front page of "The RuthIna Times". */
+/** Section 1: the scrapbook's cover page. */
 export function Invitation() {
+  const [extraA, extraB] = profile.cover.extraPhotos;
+
   return (
-    <section id="invitation" aria-labelledby="invitation-title" className="relative px-4 pt-6 pb-16 sm:px-8 sm:pt-10 lg:pb-24">
-      <div className="mx-auto max-w-6xl">
-        {/* Masthead */}
-        <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
-          <div className="flex items-center justify-between gap-4 text-ink-soft">
-            <p className="kicker">{fp.edition}</p>
-            <p className="kicker hidden sm:block">“All the news that’s fit to celebrate”</p>
-            <p className="kicker">{profile.birthday}</p>
-          </div>
-          <p
-            className="mt-3 border-t-4 border-ink pt-2 text-center font-masthead text-[clamp(2.9rem,12.5vw,8.5rem)] leading-[0.95] text-ink"
-            aria-hidden
-          >
-            {fp.masthead}
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-y-[3px] border-double border-ink py-2 font-serif text-sm text-ink">
-            <span>Vol. I · No. 1</span>
-            <span className="hidden sm:inline">Printed with love, for one reader only</span>
-            <span>Price: {fp.price}</span>
-          </div>
-        </motion.header>
-
-        <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
-          {/* Lead story */}
-          <article>
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease }}
-              className="kicker text-wine"
-            >
-              Breaking · Birthday news
-            </motion.p>
-            <motion.h1
-              id="invitation-title"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3, ease }}
-              className="mt-3 font-display text-[2.5rem] leading-[0.98] font-black tracking-[-0.02em] text-ink text-balance sm:text-6xl lg:text-[4.6rem]"
-            >
-              {fp.headline}
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.6 }}
-              className="mt-5 font-serif text-xl leading-snug text-ink-soft italic sm:text-2xl"
-            >
-              {fp.standfirst}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.8 }}
-              className="mt-6 border-t border-ink/30 pt-5 sm:columns-2 columns-news"
-            >
-              <p className="kicker mb-2 text-ink-soft">By her best friend · Staff writer</p>
-              {fp.lead.map((p, i) => (
-                <p key={i} className={i === 0 ? "dropcap font-serif text-[1.08rem] leading-relaxed text-ink" : "mt-3 font-serif text-[1.08rem] leading-relaxed text-ink"}>
-                  {p}
-                </p>
-              ))}
-            </motion.div>
-
-            <motion.button
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.1 }}
-              onClick={() => scrollToSection("art-of-being")}
-              className="mt-8 inline-flex items-center gap-3 bg-ink px-6 py-3.5 text-[0.72rem] font-bold tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-wine"
-            >
-              Enter her world
-              <ArrowDown aria-hidden className="h-4 w-4" />
-            </motion.button>
-          </article>
-
-          {/* Lead photo + index */}
-          <motion.aside
-            initial={{ opacity: 0, y: 16 }}
+    <section id="invitation" aria-labelledby="invitation-title" className="relative overflow-hidden px-5 pt-10 pb-20 sm:px-8 lg:min-h-[100svh] lg:pt-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-x-10 gap-y-10 [grid-template-areas:'title'_'photos'_'note'] lg:grid-cols-[1fr_1.05fr] lg:[grid-template-areas:'title_photos'_'note_photos']">
+        {/* Words */}
+        <div className="relative text-center [grid-area:title] lg:self-end lg:text-left">
+          <motion.p
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.4, ease }}
-            className="lg:border-l lg:border-ink/25 lg:pl-10"
+            transition={{ duration: 0.7, ease }}
+            className="typed inline-block -rotate-2 border border-ink/60 px-2 py-1 text-ink"
           >
-            <figure>
-              <div className="border border-ink p-1.5">
-                <Photo photo={profile.heroPortrait} sizes="(min-width: 1024px) 420px, 92vw" eager className="grayscale-[15%]" />
-              </div>
-              <figcaption className="mt-2 font-serif text-sm text-ink-soft italic">{fp.photoCaption}</figcaption>
-            </figure>
+            {profile.birthday.toLowerCase()} · a birthday scrapbook
+          </motion.p>
 
-            <nav aria-label="In this edition" className="mt-8 border-t-4 border-ink pt-2">
-              <p className="kicker text-ink">In this edition</p>
-              <ol className="mt-3 divide-y divide-ink/20 border-y border-ink/20">
-                {sections.slice(1).map((s, i) => (
-                  <li key={s.id}>
-                    <button
-                      onClick={() => scrollToSection(s.id)}
-                      className="flex w-full items-baseline justify-between gap-4 py-2.5 text-left font-serif text-lg text-ink transition-colors hover:text-wine"
-                    >
-                      <span>{s.label}</span>
-                      <span className="kicker text-ink-soft">p. {i + 2}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </motion.aside>
+          <h1 id="invitation-title" className="mt-6">
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.9, delay: 0.15 }}
+              className="block font-hand text-4xl text-ink-soft sm:text-5xl"
+            >
+              the art of being
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+              transition={{ duration: 1.6, delay: 0.35, ease: [0.65, 0, 0.35, 1] }}
+              className="relative -mt-2 inline-block font-hand text-[clamp(5.5rem,24vw,10.5rem)] leading-[0.85] font-bold text-pen"
+            >
+              RuthIna
+            </motion.span>
+            <Heart className="ml-1 inline-block h-9 w-9 rotate-12 align-top" />
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1 }}
+            className="mx-auto mt-4 max-w-md font-serif text-xl leading-snug text-ink-soft italic text-balance lg:mx-0"
+          >
+            {profile.tagline}
+          </motion.p>
+        </div>
+
+        <div className="text-center [grid-area:note] lg:self-start lg:text-left">
+          {/* Opening line on a torn strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 12, rotate: -1 }}
+            animate={{ opacity: 1, y: 0, rotate: -1 }}
+            transition={{ duration: 0.9, delay: 1.2, ease }}
+            className="relative mx-auto mt-8 max-w-md lg:mx-0"
+          >
+            <Tape color="sage" className="-top-3 left-6 -rotate-6" />
+            <p className="paper torn px-6 py-6 text-left font-hand text-[1.65rem] leading-[1.15] text-ink shadow-photo">
+              {profile.openingLine}
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.6 }}
+            className="mt-8 flex items-center justify-center gap-2 lg:justify-start"
+          >
+            <button
+              onClick={() => scrollToSection("art-of-being")}
+              className="typed relative bg-ink px-6 py-3.5 text-[0.85rem] text-card shadow-photo transition-transform hover:-rotate-1 hover:bg-pen"
+            >
+              enter her world →
+            </button>
+            <Arrow className="hidden -scale-x-100 rotate-[160deg] text-ink/70 sm:block" />
+          </motion.div>
+        </div>
+
+        {/* Photo collage */}
+        <div className="relative mx-auto w-full max-w-[30rem] pt-6 pb-10 [grid-area:photos] sm:pt-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30, rotate: -8 }}
+            animate={{ opacity: 1, y: 0, rotate: -3 }}
+            transition={{ duration: 1.2, delay: 0.3, ease }}
+            className="relative z-10 mx-auto w-[74%]"
+          >
+            <Polaroid
+              photo={profile.heroPortrait}
+              caption={profile.cover.photoCaption}
+              sizes="(min-width: 1024px) 360px, 70vw"
+              eager
+              tape="rose"
+            />
+          </motion.div>
+
+          {extraA && (
+            <motion.div
+              initial={{ opacity: 0, x: 20, rotate: 14 }}
+              animate={{ opacity: 1, x: 0, rotate: 7 }}
+              transition={{ duration: 1.1, delay: 0.6, ease }}
+              className="absolute top-0 right-0 z-0 w-[38%]"
+            >
+              <Polaroid photo={extraA} sizes="180px" tape="mustard" />
+            </motion.div>
+          )}
+          {extraB && (
+            <motion.div
+              initial={{ opacity: 0, x: -20, rotate: -16 }}
+              animate={{ opacity: 1, x: 0, rotate: -9 }}
+              transition={{ duration: 1.1, delay: 0.75, ease }}
+              className="absolute bottom-4 left-0 z-20 w-[34%]"
+            >
+              <Polaroid photo={extraB} sizes="160px" tape="sky" />
+            </motion.div>
+          )}
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 1.1, ease }}
+            className="absolute right-0 bottom-0 z-20 w-40 sm:w-44"
+          >
+            <Note rotate={4} className="px-4 py-5">
+              <p className="font-hand text-[1.4rem] leading-tight text-ink">{profile.cover.note}</p>
+            </Note>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -81,11 +81,11 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
           className="on-dark fixed inset-0 z-[65] flex flex-col bg-[#141112]/95 backdrop-blur-sm"
           onClick={(e) => e.target === e.currentTarget && onClose()}
         >
-          <div className="flex items-center justify-between px-4 py-3 text-ivory/80 sm:px-6">
+          <div className="flex items-center justify-between px-4 py-3 text-card/80 sm:px-6">
             <p className="text-xs tracking-[0.2em] uppercase" aria-live="polite">
               {index! + 1} / {items.length}
             </p>
-            <button ref={closeRef} onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-ivory/10" aria-label="Close photo viewer">
+            <button ref={closeRef} onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full hover:bg-card/10" aria-label="Close photo viewer">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -118,20 +118,20 @@ export function Lightbox({ items, index, onClose, onIndex }: Props) {
                     </div>
                   )}
                 </div>
-                <figcaption className="mt-4 max-w-xl px-4 text-center text-ivory">
-                  <p className="kicker text-ivory/70">{item.category}</p>
-                  {item.caption && <p className="mt-2 font-serif text-xl">{item.caption}</p>}
-                  {item.date && <p className="mt-1 text-xs text-ivory/60">{item.date}</p>}
+                <figcaption className="mt-4 max-w-xl px-4 text-center text-card">
+                  <p className="typed text-card/70">{item.category.toLowerCase()}</p>
+                  {item.caption && <p className="mt-1 font-hand text-3xl">{item.caption}</p>}
+                  {item.date && <p className="mt-1 text-xs text-card/60">{item.date}</p>}
                 </figcaption>
               </motion.figure>
             </AnimatePresence>
 
             {items.length > 1 && (
               <>
-                <button onClick={prev} aria-label="Previous photo" className="absolute bottom-[-3.5rem] left-4 grid h-12 w-12 place-items-center rounded-full border border-ivory/20 text-ivory hover:bg-ivory/10 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
+                <button onClick={prev} aria-label="Previous photo" className="absolute bottom-[-3.5rem] left-4 grid h-12 w-12 place-items-center rounded-full border border-card/20 text-card hover:bg-card/10 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <button onClick={next} aria-label="Next photo" className="absolute right-4 bottom-[-3.5rem] grid h-12 w-12 place-items-center rounded-full border border-ivory/20 text-ivory hover:bg-ivory/10 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
+                <button onClick={next} aria-label="Next photo" className="absolute right-4 bottom-[-3.5rem] grid h-12 w-12 place-items-center rounded-full border border-card/20 text-card hover:bg-card/10 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2">
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </>

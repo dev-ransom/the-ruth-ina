@@ -29,15 +29,14 @@ export interface Profile {
   /** Romantic instrumental. Must be licensed or your own. `null` hides the music button. */
   musicSrc: string | null;
   musicTitle: string;
-  /** Front page of "The RuthIna Times". */
-  frontPage: {
-    masthead: string;
-    edition: string;
-    price: string;
-    headline: string;
-    standfirst: string;
-    lead: string[];
+  /** Cover page of the scrapbook. */
+  cover: {
+    /** Handwritten caption under the hero polaroid. */
     photoCaption: string;
+    /** Little handwritten note on the cover. */
+    note: string;
+    /** Two small extra polaroids on the cover (use an empty array to hide). */
+    extraPhotos: Photo[];
   };
 }
 

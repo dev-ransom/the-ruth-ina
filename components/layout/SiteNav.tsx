@@ -60,13 +60,13 @@ export function SiteNav() {
         aria-hidden={!visible && !open}
         inert={!visible && !open}
       >
-        <nav aria-label="Sections" className="flex items-center justify-between border-b border-ink bg-ivory/95 px-3 py-1.5 backdrop-blur-sm sm:px-6">
+        <nav aria-label="Sections" className="paper mx-auto mt-2 flex max-w-6xl items-center justify-between px-3 py-1 shadow-photo sm:mx-4 sm:px-5 lg:mx-auto">
           <button
             onClick={() => go("invitation")}
-            className="px-1 py-1 font-masthead text-2xl leading-none text-ink"
+            className="px-1 py-1 font-hand text-[1.9rem] leading-none font-bold text-pen"
           >
-            <span aria-hidden>{profile.frontPage.masthead}</span>
-            <span className="sr-only">Back to the front page</span>
+            <span aria-hidden>{profile.name} ♡</span>
+            <span className="sr-only">Back to the cover</span>
           </button>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -76,8 +76,8 @@ export function SiteNav() {
                   onClick={() => go(s.id)}
                   aria-current={active === s.id ? "true" : undefined}
                   className={cn(
-                    "px-2.5 py-2 text-[0.68rem] font-bold tracking-[0.14em] uppercase transition-colors xl:px-3",
-                    active === s.id ? "text-wine underline decoration-2 underline-offset-[6px]" : "text-ink-soft hover:text-ink",
+                    "typed px-2.5 py-2 transition-colors xl:px-3",
+                    active === s.id ? "bg-tape-mustard/70 text-ink" : "text-ink-soft hover:text-pen",
                   )}
                 >
                   {s.short}
@@ -106,10 +106,10 @@ export function SiteNav() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="paper fixed inset-0 z-40 flex flex-col justify-center px-8 lg:hidden"
+            className="notebook fixed inset-0 z-40 flex flex-col justify-center pr-8 pl-16 lg:hidden"
           >
-            <p className="kicker mb-4 border-t-4 border-ink pt-2 text-ink">In this edition</p>
-            <ol className="space-y-1">
+            <p className="typed mb-4 text-ink-soft">contents</p>
+            <ol>
               {sections.map((s, i) => (
                 <motion.li
                   key={s.id}
@@ -120,10 +120,10 @@ export function SiteNav() {
                   <button
                     onClick={() => go(s.id)}
                     aria-current={active === s.id ? "true" : undefined}
-                    className="flex w-full items-baseline gap-4 border-b border-ink/15 py-2.5 text-left"
+                    className="flex w-full items-baseline gap-4 py-2 text-left"
                   >
-                    <span className={cn("flex-1 font-display text-[1.7rem] font-bold", active === s.id ? "text-wine" : "text-ink")}>{s.label}</span>
-                    <span className="kicker text-ink-soft">p. {i + 1}</span>
+                    <span className={cn("flex-1 font-hand text-[2.2rem] leading-none font-bold", active === s.id ? "text-pen" : "text-ink")}>{s.label}</span>
+                    <span className="typed text-ink-soft">p. {i + 1}</span>
                   </button>
                 </motion.li>
               ))}

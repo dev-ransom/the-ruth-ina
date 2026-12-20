@@ -2,99 +2,122 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus } from "lucide-react";
 import { qualities } from "@/data/qualities";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Note, Tape, type TapeColor } from "@/components/ui/Scrap";
 
-/** Section 2: a newspaper profile. Nine findings; select one to read the full report. */
+const tapes: TapeColor[] = ["rose", "sage", "mustard", "sky"];
+const tilts = [-2, 1.5, -1, 2, -1.5, 1, -2.5, 1.8, -0.8];
+
+/** Section 2: a handwritten list of what makes her her. Tap an item to pin its index card. */
 export function ArtOfBeing() {
   const [active, setActive] = useState(0);
   const current = qualities[active];
 
   return (
-    <section id="art-of-being" aria-labelledby="art-title" className="relative scroll-mt-16 px-4 py-20 outline-none sm:px-8 lg:py-28">
+    <section id="art-of-being" aria-labelledby="art-title" className="relative scroll-mt-16 px-5 py-20 outline-none sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="art-title"
-          index="Page 2"
-          eyebrow="The profile"
+          index="page 02"
+          eyebrow="the art of her"
           title="The Art of Being RuthIna"
-          intro="After years of close observation, our correspondent files nine findings. Each one has been checked twice."
+          intro="A list I've been keeping for years. Tap any line to read what I really mean."
         />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
-          <ol className="border-t-[3px] border-double border-ink">
-            {qualities.map((q, i) => {
-              const isActive = i === active;
-              return (
-                <li key={q.id} className="border-b border-ink/20">
-                  <button
-                    onClick={() => setActive(i)}
-                    aria-expanded={isActive}
-                    aria-controls={`quality-${q.id}`}
-                    className="group flex w-full items-baseline gap-4 py-3.5 text-left sm:gap-5"
-                  >
-                    <span className={cn("w-8 font-display text-2xl font-black tabular-nums", isActive ? "text-wine" : "text-ink/35")}>
-                      {i + 1}.
-                    </span>
-                    <span className={cn("flex-1 font-display text-2xl font-bold transition-colors sm:text-[1.7rem]", isActive ? "text-wine" : "text-ink group-hover:text-wine")}>
-                      {q.title}
-                    </span>
-                    <Plus aria-hidden className={cn("h-4 w-4 shrink-0 self-center transition-transform", isActive ? "rotate-45 text-wine" : "text-ink/40")} />
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isActive && (
-                      <motion.div
-                        id={`quality-${q.id}`}
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden lg:hidden"
+        <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+          {/* Notebook page */}
+          <Reveal className="relative">
+            <Tape color="sky" className="-top-3 left-10 -rotate-3" />
+            <Tape color="mustard" className="-top-3 right-8 rotate-6" />
+            <div className="notebook torn-bottom pt-3 pb-14 shadow-photo" style={{ ["--line" as string]: "3rem", ["--line-offset" as string]: "0.75rem" }}>
+              <p className="flex h-12 items-end pb-1 pl-14 font-hand text-2xl text-ink-soft">things that make her, her —</p>
+              <ol>
+                {qualities.map((q, i) => {
+                  const isActive = i === active;
+                  return (
+                    <li key={q.id}>
+                      <button
+                        onClick={() => setActive(i)}
+                        aria-expanded={isActive}
+                        aria-controls={`quality-${q.id}`}
+                        className="group flex h-12 w-full items-end gap-3 pr-4 pb-1 pl-3.5 text-left"
                       >
-                        <div className="pb-5 pl-12">
-                          <p className="font-serif text-xl leading-snug text-ink italic">“{q.epigraph}”</p>
-                          <p className="mt-2 font-serif text-[1.05rem] leading-relaxed text-ink-soft">{q.note}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              );
-            })}
-          </ol>
+                        <span
+                          aria-hidden
+                          className={cn(
+                            "mb-1 grid h-6 w-6 shrink-0 place-items-center border-2 font-hand text-xl leading-none transition-colors",
+                            isActive ? "border-pen text-pen" : "border-ink/40 text-transparent group-hover:border-ink",
+                          )}
+                        >
+                          ✓
+                        </span>
+                        <span
+                          className={cn(
+                            "ml-3 truncate font-hand text-[1.9rem] leading-none transition-colors",
+                            isActive ? "font-bold text-pen" : "text-ink group-hover:text-pen",
+                          )}
+                        >
+                          {q.title}
+                        </span>
+                      </button>
 
+                      {/* Mobile: the note unfolds under the line */}
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            id={`quality-${q.id}`}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden lg:hidden"
+                          >
+                            <div className="py-3 pr-4 pl-14">
+                              <Note rotate={-1} className="p-4">
+                                <p className="font-hand text-2xl leading-tight text-ink">“{q.epigraph}”</p>
+                                <p className="mt-2 font-serif text-[1rem] leading-relaxed text-ink-soft">{q.note}</p>
+                              </Note>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </Reveal>
+
+          {/* Desktop: the pinned index card */}
           <div className="hidden lg:block">
-            <div className="sticky top-24" aria-live="polite">
+            <div className="sticky top-28 pt-6" aria-live="polite">
               <AnimatePresence mode="wait">
                 <motion.article
                   key={current.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-t-[3px] border-double border-ink pt-6"
+                  initial={{ opacity: 0, y: -24, rotate: tilts[active] * 3 }}
+                  animate={{ opacity: 1, y: 0, rotate: tilts[active] }}
+                  exit={{ opacity: 0, y: 16, rotate: 0 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="paper relative px-10 pt-10 pb-12 shadow-lift"
                 >
-                  <p className="kicker text-wine">Finding no. {active + 1} of {qualities.length}</p>
-                  <h3 className="mt-2 font-display text-5xl leading-none font-black text-ink">{current.title}</h3>
-                  <blockquote className="my-7 border-y border-ink py-6 font-display text-[2.1rem] leading-[1.15] text-ink italic">
-                    “{current.epigraph}”
-                  </blockquote>
-                  <p className="dropcap font-serif text-[1.15rem] leading-relaxed text-ink">{current.note}</p>
+                  <Tape color={tapes[active % tapes.length]} className="-top-3 left-1/2 w-28 -translate-x-1/2 rotate-2" />
+                  <p className="typed text-ink-soft">no. {String(active + 1).padStart(2, "0")} of {qualities.length}</p>
+                  <h3 className="mt-2 font-hand text-6xl leading-none font-bold text-pen">{current.title}</h3>
+                  <p className="mt-6 border-l-2 border-pen/50 pl-4 font-serif text-2xl leading-snug text-ink italic">“{current.epigraph}”</p>
+                  <p className="mt-6 font-serif text-[1.12rem] leading-relaxed text-ink">{current.note}</p>
                 </motion.article>
               </AnimatePresence>
             </div>
           </div>
         </div>
 
-        <Reveal className="mt-16 border-y-4 border-ink py-6 text-center lg:mt-20">
-          <p className="mx-auto max-w-3xl font-display text-2xl leading-snug text-ink italic sm:text-3xl">
-            “A generous heart, a cool head, and a personality that could never be mass-produced.”
+        <Reveal className="mt-16 text-center lg:mt-20">
+          <p className="mx-auto max-w-2xl font-hand text-4xl leading-tight text-ink sm:text-5xl">
+            a generous heart, a cool head, and a personality that could never be mass-produced.
           </p>
-          <p className="kicker mt-3 text-ink-soft">— The editors</p>
         </Reveal>
       </div>
     </section>

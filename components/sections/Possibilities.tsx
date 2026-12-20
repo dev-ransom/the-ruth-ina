@@ -2,66 +2,69 @@ import { futureChapters, futureVerse } from "@/data/future";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { Note, Star, Tape, type TapeColor } from "@/components/ui/Scrap";
 
-/** Section 6: "The forecast", hopes and prayers laid out like a newspaper page. */
+const tapes: TapeColor[] = ["sage", "rose", "sky", "mustard", "rose"];
+const tilts = [-1.2, 1, -0.6, 1.4, -1];
+const noteColors = ["paper", "bg-note", "dotgrid", "bg-[#dfe8ee]", "bg-[#f3dede]"];
+
+/** Section 6: hopes and prayers, pinned into the journal as cards and notes. */
 export function Possibilities() {
-  const [first, ...rest] = futureChapters;
-
   return (
-    <section id="possibilities" aria-labelledby="possibilities-title" className="relative scroll-mt-16 px-4 py-20 outline-none sm:px-8 lg:py-28">
+    <section id="possibilities" aria-labelledby="possibilities-title" className="relative scroll-mt-16 px-5 py-20 outline-none sm:px-8 lg:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="possibilities-title"
-          index="Page 6"
-          eyebrow="The forecast"
+          index="page 06"
+          eyebrow="wishes & prayers"
           title="A Thousand Beautiful Possibilities"
-          intro="Outlook for the year ahead: bright, with a strong chance of answered prayers."
+          intro="Hopes, prayers and quiet wishes for everything still ahead of you."
         />
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-0">
-          {/* Lead box: prayers + verse */}
-          <Reveal className="lg:border-r lg:border-ink/25 lg:pr-10">
-            {futureVerse && (
-              <div className="border-4 border-ink p-5 text-center">
-                <p className="kicker text-wine">Thought for the day</p>
-                <p className="mt-3 font-display text-2xl leading-snug text-ink italic">“{futureVerse.text}”</p>
-                <p className="kicker mt-3 text-ink-soft">{futureVerse.source}</p>
-              </div>
-            )}
-            {first && <Chapter chapter={first} className="mt-8" />}
+        {futureVerse && (
+          <Reveal className="relative mx-auto mt-12 max-w-2xl">
+            <Tape color="mustard" className="-top-3 left-8 -rotate-6" />
+            <Tape color="mustard" className="-top-3 right-8 rotate-6" />
+            <div className="paper torn -rotate-1 px-8 py-8 text-center shadow-photo">
+              <p className="font-serif text-2xl leading-snug text-ink italic sm:text-[1.7rem]">“{futureVerse.text}”</p>
+              <p className="typed mt-3 text-ink-soft">— {futureVerse.source}</p>
+            </div>
           </Reveal>
+        )}
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:gap-0">
-            {rest.map((ch, i) => (
-              <Reveal
-                key={ch.id}
-                delay={(i % 2) * 0.08}
-                className={cn("lg:px-10", i % 2 === 0 && "sm:border-r sm:border-ink/25 sm:pr-8", i >= 2 && "lg:mt-10")}
-              >
-                <Chapter chapter={ch} />
+        <ul className="mt-16 columns-1 gap-10 sm:columns-2 lg:columns-3">
+          {futureChapters.map((ch, i) => (
+            <li key={ch.id} className="break-inside-avoid pt-4 pb-10">
+              <Reveal delay={(i % 3) * 0.08}>
+                <article
+                  className={cn("relative px-6 pt-9 pb-7 shadow-photo", noteColors[i % noteColors.length])}
+                  style={{ transform: `rotate(${tilts[i % tilts.length]}deg)` }}
+                >
+                  <Tape color={tapes[i % tapes.length]} className="-top-3 left-1/2 -translate-x-1/2 rotate-2" />
+                  <p className="typed text-ink-soft">part {ch.numeral.toLowerCase()}</p>
+                  <h3 className="mt-1 font-hand text-[2.4rem] leading-none font-bold text-pen">{ch.title}</h3>
+                  <p className="mt-2 font-serif text-[1rem] text-ink-soft italic">{ch.intro}</p>
+                  <ul className="mt-4 space-y-3">
+                    {ch.items.map((it) => (
+                      <li key={it} className="flex gap-2.5 font-hand text-[1.5rem] leading-[1.15] text-ink">
+                        <Star className="mt-1 h-4 w-4 shrink-0" />
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               </Reveal>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+          <li className="break-inside-avoid pt-4 pb-10">
+            <Reveal>
+              <Note rotate={2} className="mx-auto max-w-xs">
+                <p className="font-hand text-[1.7rem] leading-tight text-ink">and whatever you pray for in secret, I’m praying for it too.</p>
+              </Note>
+            </Reveal>
+          </li>
+        </ul>
       </div>
     </section>
-  );
-}
-
-function Chapter({ chapter, className }: { chapter: (typeof futureChapters)[number]; className?: string }) {
-  return (
-    <article className={cn("border-t-2 border-ink pt-3", className)}>
-      <p className="kicker text-ink-soft">Part {chapter.numeral}</p>
-      <h3 className="mt-1 font-display text-[1.9rem] leading-tight font-black text-ink">{chapter.title}</h3>
-      <p className="mt-1 font-serif text-[1.02rem] text-ink-soft italic">{chapter.intro}</p>
-      <ul className="mt-4 space-y-2.5">
-        {chapter.items.map((it) => (
-          <li key={it} className="flex gap-3 font-serif text-[1.08rem] leading-snug text-ink">
-            <span aria-hidden className="mt-[0.55em] h-1.5 w-1.5 shrink-0 bg-wine" />
-            {it}
-          </li>
-        ))}
-      </ul>
-    </article>
   );
 }

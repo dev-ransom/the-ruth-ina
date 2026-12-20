@@ -7,7 +7,7 @@ import { finale } from "@/data/finale";
 import { cn, scrollToSection } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-const PETAL_COLORS = ["#a8233a", "#171415", "#f8f4ec", "#d98b8f", "#e8e0d1"];
+const PETAL_COLORS = ["#e3b5b8", "#b8c4a8", "#e2c27d", "#b6cbd6", "#9e3b3b", "#fffdf8"];
 
 function Petals() {
   const petals = useMemo(
@@ -119,9 +119,10 @@ export function Finale() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           id="finale-title"
-          index="Page 8"
-          eyebrow="Late edition"
-          title="Stop the Presses: Make a Wish"
+          index="page 08"
+          eyebrow="the last page"
+          title="Make a Wish"
+          align="center"
           intro={finale.prompt}
         />
 
@@ -141,9 +142,9 @@ export function Finale() {
           </div>
 
           {/* top tier */}
-          <div aria-hidden className="relative -mt-1 h-20 w-52 rounded-t-xl rounded-b-sm border border-ink/15 bg-gradient-to-b from-[#fbf8f2] to-blush sm:w-60">
+          <div aria-hidden className="relative -mt-1 h-20 w-52 rounded-t-xl rounded-b-sm border border-ink/15 bg-gradient-to-b from-[#fbf3ee] to-[#efd9d6] sm:w-60">
             <div className="absolute inset-x-0 top-0 h-6 rounded-t-xl bg-[#fffdf9]" />
-            <svg viewBox="0 0 240 24" preserveAspectRatio="none" className="absolute inset-x-0 top-4 h-6 w-full text-wine">
+            <svg viewBox="0 0 240 24" preserveAspectRatio="none" className="absolute inset-x-0 top-4 h-6 w-full text-tape-rose">
               <path d="M0 0h240v6c-8 0-8 12-16 12s-8-10-16-10-8 14-16 14-8-12-16-12-8 8-16 8-8-12-16-12-8 16-16 16-8-14-16-14-8 10-16 10-8-12-16-12-8 14-16 14-8-10-16-10-8 12-16 12-8-8-16-8V0Z" fill="currentColor" />
             </svg>
             <div className="absolute inset-x-0 bottom-3 flex justify-center gap-3">
@@ -156,25 +157,25 @@ export function Finale() {
             <svg viewBox="0 0 320 24" preserveAspectRatio="none" className="absolute inset-x-0 top-3 h-6 w-full text-[#fffdf9]">
               <path d="M0 0h320v4c-10 0-10 14-20 14s-10-10-20-10-10 16-20 16-10-12-20-12-10 8-20 8-10-14-20-14-10 12-20 12-10-10-20-10-10 14-20 14-10-12-20-12-10 10-20 10-10-14-20-14-10 12-20 12-10-8-20-8-10 12-20 12-10-10-20-10V0Z" fill="currentColor" />
             </svg>
-            <p className="absolute inset-x-0 bottom-3 text-center font-masthead text-2xl text-wine">RuthIna</p>
+            <p className="absolute inset-x-0 bottom-2 text-center font-hand text-3xl font-bold text-pen">RuthIna</p>
           </div>
           {/* stand */}
-          <div aria-hidden className="h-2.5 w-80 bg-ink sm:w-96" />
-          <div aria-hidden className="h-8 w-3 bg-ink" />
-          <div aria-hidden className="h-2 w-28 bg-ink" />
+          <div aria-hidden className="h-3 w-80 rounded-full bg-[#d8cdb9] shadow-photo sm:w-96" />
+          <div aria-hidden className="h-8 w-3 bg-[#cbbfa9]" />
+          <div aria-hidden className="h-2 w-28 rounded-full bg-[#cbbfa9]" />
         </div>
 
         <div className="mt-10 min-h-[11rem] text-center" aria-live="polite">
           <AnimatePresence mode="wait">
             {!allOut ? (
               <motion.div key="prompt" exit={{ opacity: 0 }} className="flex flex-col items-center gap-3">
-                <p className="text-sm text-ink-soft">Tap each flame, or blow them all out at once.</p>
+                <p className="font-hand text-2xl text-ink-soft">tap each flame, or blow them all out at once</p>
                 <button
                   onClick={blowAll}
-                  className="inline-flex items-center gap-2 bg-ink px-6 py-3.5 text-[0.72rem] font-bold tracking-[0.16em] text-ivory uppercase transition-colors hover:bg-wine"
+                  className="typed inline-flex items-center gap-2 bg-ink px-6 py-3.5 text-[0.85rem] text-card shadow-photo transition-transform hover:-rotate-1 hover:bg-pen"
                 >
                   <Wind aria-hidden className="h-4 w-4" />
-                  Blow out the candles
+                  blow out the candles
                 </button>
               </motion.div>
             ) : (
@@ -184,23 +185,22 @@ export function Finale() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
-                <p className="kicker text-wine">Extra! Extra!</p>
-                <p className="mx-auto mt-2 max-w-3xl border-y-4 border-ink py-4 font-display text-5xl leading-none font-black text-ink sm:text-7xl">{finale.message}</p>
+                <p className="mx-auto max-w-3xl font-hand text-6xl leading-none font-bold text-pen sm:text-8xl">{finale.message}</p>
                 <p className="mx-auto mt-5 max-w-lg font-serif text-xl leading-relaxed text-ink-soft italic">{finale.subMessage}</p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                   <button
                     onClick={relight}
-                    className="inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.16em] text-ink uppercase transition-colors hover:bg-ink hover:text-ivory"
+                    className="typed paper inline-flex items-center gap-2 px-5 py-3 text-ink shadow-photo transition-transform hover:-rotate-1"
                   >
                     <Flame aria-hidden className="h-3.5 w-3.5" />
-                    Light them again
+                    light them again
                   </button>
                   <button
                     onClick={() => scrollToSection("invitation")}
-                    className="inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.16em] text-ivory uppercase transition-colors hover:bg-wine"
+                    className="typed inline-flex items-center gap-2 bg-ink px-5 py-3 text-card shadow-photo transition-transform hover:rotate-1 hover:bg-pen"
                   >
                     <ArrowUp aria-hidden className="h-3.5 w-3.5" />
-                    Back to the front page
+                    back to the cover
                   </button>
                 </div>
               </motion.div>

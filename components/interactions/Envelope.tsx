@@ -64,7 +64,7 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
         />
 
         {address && (
-          <p aria-hidden className="absolute inset-x-0 bottom-[9%] z-20 text-center font-serif text-lg text-ink/80 italic">
+          <p aria-hidden className="absolute inset-x-0 bottom-[9%] z-20 text-center font-hand text-2xl text-ink/80">
             {address}
           </p>
         )}
@@ -95,11 +95,11 @@ export function Envelope({ open, onOpen, children, sealLabel, className, monogra
           transition={{ duration: 0.4 }}
           className={cn(
             "absolute top-[62%] left-1/2 z-40 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full",
-            "bg-[radial-gradient(circle_at_35%_30%,#cf4a5f,#a8233a_55%,#6e1224)] font-masthead text-3xl text-ivory shadow-[0_6px_16px_-4px_rgb(110_18_36/0.6),inset_0_-3px_6px_rgb(0_0_0/0.2),inset_0_2px_3px_rgb(255_255_255/0.25)]",
+            "bg-[radial-gradient(circle_at_35%_30%,#c25a55,#9e3b3b_55%,#6a2222)] font-hand text-3xl font-bold text-card shadow-[0_6px_16px_-4px_rgb(110_18_36/0.6),inset_0_-3px_6px_rgb(0_0_0/0.2),inset_0_2px_3px_rgb(255_255_255/0.25)]",
             open && "pointer-events-none",
           )}
         >
-          <span aria-hidden className="absolute inset-1.5 rounded-full border border-ivory/25" />
+          <span aria-hidden className="absolute inset-1.5 rounded-full border border-card/25" />
           {monogram}
         </motion.button>
       </div>

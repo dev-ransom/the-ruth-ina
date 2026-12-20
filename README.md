@@ -1,6 +1,6 @@
 # The Art of Being RuthIna
 
-A personalised, single-page birthday website (Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, Lucide).
+A personalised, single-page birthday scrapbook website (Next.js App Router, TypeScript, Tailwind CSS v4, Framer Motion, Lucide). Polaroids, washi tape, sticky notes and handwriting (Caveat), typewriter labels (Courier Prime) and Newsreader body text.
 
 ## Run it
 
@@ -21,7 +21,7 @@ All personal text lives in `/data`. Components never need editing for content.
 
 | What | File | Notes |
 | --- | --- | --- |
-| Name, tagline, opening line, hero portrait, music path | `data/profile.ts` | Hero photo: `public/images/ruthina/hero.jpg`, then set `src` |
+| Name, tagline, opening line, hero portrait, cover photos & note, music path | `data/profile.ts` | Hero photo: `public/images/ruthina/hero.jpg`; two small cover photos `cover-1.jpg`, `cover-2.jpg` |
 | Nine personality qualities | `data/qualities.ts` | Rewrite in your own words |
 | Gallery photos, captions, dates, categories | `data/gallery.ts` | Photos go in `public/images/ruthina/` |
 | Beautiful Contradictions (teasing exhibits) | `data/contradictions.ts` | Swap in real inside jokes |
@@ -33,6 +33,7 @@ All personal text lives in `/data`. Components never need editing for content.
 ### Assets still needed
 
 - `public/images/ruthina/hero.jpg` – a portrait (about 4:5).
+- `public/images/ruthina/cover-1.jpg`, `cover-2.jpg` – two small square-ish photos for the cover collage.
 - `public/images/ruthina/gallery-01.jpg` … `gallery-12.jpg` – export around 1600px on the long side, JPG ~80% quality. Update `alt`, `shape`, and optionally `caption` / `date` for each.
 - `public/audio/music.mp3` – a romantic instrumental you are licensed to use.
 - `public/audio/voice-note.mp3` – your personal voice recording.

@@ -53,7 +53,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
     status === "playing" ? "Pause voice note" : status === "ended" ? "Play voice note again" : status === "paused" ? "Resume voice note" : "Play voice note";
 
   return (
-    <div className="border border-ink bg-ivory p-4 sm:p-5">
+    <div className="paper relative p-4 shadow-photo sm:p-5">
       <audio
         ref={audioRef}
         src={src}
@@ -72,15 +72,15 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
           disabled={status === "error"}
           aria-label={buttonLabel}
           className={cn(
-            "relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-wine text-ivory transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:bg-ink-soft/40",
+            "relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-pen text-card transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:bg-ink-soft/40",
           )}
         >
-          {status === "idle" && <span aria-hidden className="absolute inset-0 rounded-full border border-wine/40 motion-safe:animate-ping" />}
+          {status === "idle" && <span aria-hidden className="absolute inset-0 rounded-full border border-pen/40 motion-safe:animate-ping" />}
           <Icon aria-hidden className={cn("h-5 w-5", status === "loading" && "animate-spin", status === "idle" && "translate-x-[1px]")} />
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-[0.68rem] font-bold tracking-[0.14em] text-ink uppercase">
+          <p className="flex items-center gap-2 typed text-ink lowercase">
             <Mic aria-hidden className="h-3.5 w-3.5" />
             {label}
           </p>
@@ -94,7 +94,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
                     key={i}
                     className={cn(
                       "flex-1 rounded-full transition-colors duration-200",
-                      played ? "bg-wine" : "bg-ink/20",
+                      played ? "bg-pen" : "bg-ink/20",
                       status === "playing" && "motion-safe:animate-pulse",
                     )}
                     style={{ height: `${h * 100}%`, animationDelay: `${(i % 7) * 120}ms` }}
@@ -122,7 +122,7 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
           </div>
         </div>
       </div>
-      <p className="mt-2 text-center text-xs text-ink-soft italic" aria-live="polite">
+      <p className="mt-2 text-center font-hand text-xl text-ink-soft" aria-live="polite">
         {status === "error"
           ? "The voice note isn’t available just yet."
           : status === "ended"

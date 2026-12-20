@@ -28,19 +28,15 @@ export const profile: Profile = {
   musicSrc: "/audio/music.mp3",
   musicTitle: "A soft instrumental for her day",
 
-  // ── Front page of the newspaper ──────────────────────────────
-  frontPage: {
-    masthead: "The RuthIna Times",
-    edition: "Special Birthday Edition",
-    price: "Priceless",
-    headline: "Local Woman Makes the World a Little Softer Simply by Being in It",
-    standfirst:
-      "Friends confirm she is kind, brilliant, faithful, hilarious and occasionally impossible. Our reporters investigate.",
-    // ✎ Rewrite freely. Keep it to things that are true about her.
-    lead: [
-      "There are people who make the world a little softer simply by being in it. RuthIna is one of them, and on this day the paper has cleared every page to say so.",
-      "In this edition: a full profile of the woman herself, a photo desk of her best frames, an investigation into her beautiful contradictions, letters from the people who love her, a forecast for the year ahead, and a personal letter from her best friend.",
+  // ── Cover page of the scrapbook ──────────────────────────────
+  cover: {
+    photoCaption: "the birthday girl ♡", // ✎ handwritten caption under the hero photo
+    note: "for my best friend, on her day", // ✎ little sticky note on the cover
+    // Two small photos tucked beside the portrait. Add files and set `src`.
+    extraPhotos: [
+      { src: null, alt: "RuthIna smiling", shape: "square", placeholderLabel: "cover-1.jpg" },
+      { src: null, alt: "RuthIna laughing", shape: "square", placeholderLabel: "cover-2.jpg" },
     ],
-    photoCaption: "RuthIna, photographed being entirely herself.", // ✎ caption for the hero photo
   },
+
 };

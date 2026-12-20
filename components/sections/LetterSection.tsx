@@ -8,6 +8,7 @@ import { profile } from "@/data/profile";
 import { scrollToSection } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Flourish } from "@/components/ui/Flourish";
+import { Heart, Tape } from "@/components/ui/Scrap";
 import { Envelope } from "@/components/interactions/Envelope";
 import { VoiceNote } from "@/components/interactions/VoiceNote";
 
@@ -31,15 +32,16 @@ export function LetterSection() {
     <section
       id="letter"
       aria-labelledby="letter-title"
-      className="relative scroll-mt-16 bg-blush px-4 py-20 outline-none sm:px-8 lg:py-28"
+      className="kraft relative scroll-mt-16 px-5 py-20 outline-none sm:px-8 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="letter-title"
-          index="Page 7"
-          eyebrow="Not for print"
+          index="page 07"
+          eyebrow="my letter"
           title="A Letter from Me"
-          intro="Tucked inside this edition: one letter that was never meant for the presses. Take your time with it."
+          tone="dark"
+          intro="Tucked into the back of the scrapbook. Some things are better said slowly, so take your time with this one."
         />
 
         <div className="mx-auto mt-12 flex max-w-3xl justify-center">
@@ -52,16 +54,16 @@ export function LetterSection() {
                 className="flex flex-col items-center pt-28"
               >
                 <Envelope open={envelopeOpen} onOpen={open} sealLabel="Open the letter" className="sm:w-[400px]" address={`For ${profile.name}`}>
-                  <p className="font-serif text-2xl text-ink italic">My dearest friend,</p>
-                  <p className="mt-1 text-xs tracking-[0.2em] text-ink-soft uppercase">unfolding…</p>
+                  <p className="font-hand text-3xl text-ink">my dearest friend,</p>
+                  <p className="typed mt-1 text-ink-soft">unfolding…</p>
                 </Envelope>
                 <button
                   onClick={open}
                   disabled={envelopeOpen}
-                  className="mt-10 inline-flex items-center gap-2 bg-ink px-6 py-3.5 text-[0.72rem] font-bold tracking-[0.18em] text-ivory uppercase transition-colors hover:bg-wine disabled:opacity-60"
+                  className="typed mt-10 inline-flex items-center gap-2 bg-ink px-6 py-3.5 text-[0.85rem] text-card shadow-photo transition-transform hover:-rotate-1 hover:bg-pen disabled:opacity-60"
                 >
                   <MailOpen aria-hidden className="h-4 w-4" />
-                  {envelopeOpen ? "Opening…" : "Open the letter"}
+                  {envelopeOpen ? "opening…" : "open the letter"}
                 </button>
               </motion.div>
             ) : (
@@ -71,15 +73,14 @@ export function LetterSection() {
                 animate={{ opacity: 1, y: 0, scaleY: 1 }}
                 transition={{ duration: 1, ease }}
                 style={{ transformOrigin: "top" }}
-                className="paper relative w-full border border-ink/25 px-6 py-12 shadow-lift sm:px-14 sm:py-16"
+                className="notebook relative w-full py-12 pr-6 pl-14 shadow-lift sm:py-14 sm:pr-14 sm:pl-20"
                 aria-label="Letter"
                 ref={focusLetter}
                 tabIndex={-1}
               >
-                {/* fold lines */}
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/3 h-px bg-gradient-to-r from-transparent via-ink/5 to-transparent" />
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 top-2/3 h-px bg-gradient-to-r from-transparent via-ink/5 to-transparent" />
-                <div aria-hidden className="absolute top-6 right-6 font-serif text-sm text-ink-soft italic">{profile.birthday}</div>
+                <div aria-hidden className="typed absolute top-4 right-6 text-ink-soft">{profile.birthday.toLowerCase()}</div>
+                <Tape color="rose" className="-top-3 left-1/3 -rotate-3" />
+                <Tape color="sky" className="-top-3 right-1/4 rotate-6" />
 
                 <motion.div
                   initial="hidden"
@@ -87,7 +88,7 @@ export function LetterSection() {
                   variants={{ show: { transition: { staggerChildren: 0.35, delayChildren: 0.5 } } }}
                   onAnimationComplete={() => setFinished(true)}
                 >
-                  <motion.p variants={line} className="font-display text-3xl text-ink italic">
+                  <motion.p variants={line} className="font-hand text-[2.6rem] leading-[2rem] font-bold text-pen">
                     {letter.greeting}
                   </motion.p>
 
@@ -98,17 +99,18 @@ export function LetterSection() {
                   )}
 
                   {letter.paragraphs.map((p, i) => (
-                    <motion.p key={i} variants={line} className="mt-6 font-serif text-[1.3rem] leading-[1.65] text-ink sm:text-[1.4rem]">
+                    <motion.p key={i} variants={line} className="mt-8 font-hand text-[1.75rem] leading-[2rem] text-ink sm:text-[1.9rem]">
                       {p}
                     </motion.p>
                   ))}
 
-                  <motion.p variants={line} className="mt-8 font-serif text-[1.35rem] leading-[1.6] text-wine italic sm:text-2xl">
+                  <motion.p variants={line} className="mt-8 font-hand text-[1.85rem] leading-[2rem] font-semibold text-pen sm:text-[2rem]">
                     {letter.closing}
                   </motion.p>
 
                   <motion.div variants={line} className="mt-10 text-right">
-                    <p className="font-serif text-2xl text-ink italic">{letter.signature}</p>
+                    <p className="font-hand text-[2.2rem] leading-[2rem] text-ink">{letter.signature}</p>
+                    <Heart className="mt-2 ml-auto h-7 w-7" />
                   </motion.div>
                 </motion.div>
 
@@ -121,12 +123,12 @@ export function LetterSection() {
                       className="mt-12 flex flex-col items-center text-center"
                     >
                       <Flourish />
-                      <p className="kicker mt-3 text-ink-soft">Sealed with love</p>
+                      <p className="typed mt-3 text-ink-soft">sealed with love</p>
                       <button
                         onClick={() => scrollToSection("finale")}
-                        className="mt-6 inline-flex items-center gap-2 border border-ink px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.16em] text-ink uppercase transition-colors hover:bg-ink hover:text-ivory"
+                        className="typed mt-6 inline-flex items-center gap-2 bg-ink px-5 py-3 text-card shadow-photo transition-transform hover:-rotate-1 hover:bg-pen"
                       >
-                        One last surprise
+                        one last surprise
                         <ArrowDown aria-hidden className="h-3.5 w-3.5" />
                       </button>
                     </motion.div>
