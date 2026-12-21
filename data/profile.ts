@@ -20,8 +20,8 @@ export const profile: Profile = {
   openingLine:
     "There are people who make the world a little softer simply by being in it. RuthIna is one of them.",
   heroPortrait: {
-    src: null,
-    alt: "Portrait of RuthIna",
+    src: "/images/ruthina/hero.jpg",
+    alt: "Close-up of RuthIna in a red headscarf, chin resting on her hand, glancing to the side",
     shape: "portrait",
     placeholderLabel: "hero.jpg",
   },
@@ -34,8 +34,8 @@ export const profile: Profile = {
     note: "for my best friend, on her day", // ✎ little sticky note on the cover
     // Two small photos tucked beside the portrait. Add files and set `src`.
     extraPhotos: [
-      { src: null, alt: "RuthIna smiling", shape: "square", placeholderLabel: "cover-1.jpg" },
-      { src: null, alt: "RuthIna laughing", shape: "square", placeholderLabel: "cover-2.jpg" },
+      { src: "/images/ruthina/cover-1.jpg", alt: "Two childhood photos of RuthIna in a yellow dress", shape: "portrait" },
+      { src: "/images/ruthina/cover-2.jpg", alt: "RuthIna with long braids, smiling and waving at the camera", shape: "tall" },
     ],
   },
 

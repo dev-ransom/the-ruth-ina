@@ -14,9 +14,9 @@
  */
 export const homeMovie = {
   src: "/video/her.mp4" as string | null,
-  poster: null as string | null, // e.g. "/video/her-poster.jpg"
+  poster: "/video/her-poster.jpg" as string | null,
   title: "a little home movie",
   caption: "press play ♡", // ✎ handwritten caption under the video
   /** "landscape" (16:9) or "portrait" (9:16, e.g. a phone video). */
-  orientation: "landscape" as "landscape" | "portrait",
+  orientation: "portrait" as "landscape" | "portrait",
 };

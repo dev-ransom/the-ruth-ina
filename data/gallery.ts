@@ -1,4 +1,4 @@
-import type { GalleryCategory, GalleryItem, PhotoShape } from "@/types";
+import type { GalleryCategory, GalleryItem } from "@/types";
 
 /**
  * ─────────────────────────────────────────────────────────────
@@ -22,43 +22,49 @@ export const galleryCategories: GalleryCategory[] = [
   "Simply Being Herself",
 ];
 
-const shapes: PhotoShape[] = ["portrait", "landscape", "tall", "square", "portrait", "landscape"];
-
-function placeholder(n: number, category: GalleryCategory): GalleryItem {
-  const num = String(n).padStart(2, "0");
-  return {
-    id: `photo-${num}`,
-    category,
-    photo: {
-      src: null,
-      alt: `RuthIna, photograph ${num}`,
-      shape: shapes[n % shapes.length],
-      placeholderLabel: `gallery-${num}.jpg`,
-    },
-    caption: undefined, // e.g. "Golden hour, laughing at something I said"
-    date: undefined, // e.g. "Summer 2023"
-  };
-}
-
-// Replace these placeholders with real entries. Example of a finished one:
-// {
-//   id: "photo-01",
-//   category: "Her Beautiful Moments",
-//   photo: { src: "/images/ruthina/gallery-01.jpg", alt: "RuthIna smiling in a cream dress by a window", shape: "portrait" },
-//   caption: "The light was jealous of her.",
-//   date: "2024",
-// },
+// ✎ Captions are optional. Add a `caption` or `date` to any item.
 export const gallery: GalleryItem[] = [
-  placeholder(1, "Her Beautiful Moments"),
-  placeholder(2, "Elegance in Every Frame"),
-  placeholder(3, "The Candid Collection"),
-  placeholder(4, "The Many Faces of RuthIna"),
-  placeholder(5, "Simply Being Herself"),
-  placeholder(6, "Her Beautiful Moments"),
-  placeholder(7, "The Many Faces of RuthIna"),
-  placeholder(8, "Elegance in Every Frame"),
-  placeholder(9, "The Candid Collection"),
-  placeholder(10, "Simply Being Herself"),
-  placeholder(11, "Her Beautiful Moments"),
-  placeholder(12, "The Many Faces of RuthIna"),
+  {
+    id: "photo-01",
+    category: "Her Beautiful Moments",
+    photo: { src: "/images/ruthina/hero.jpg", alt: "Close-up of RuthIna in a red headscarf, chin resting on her hand", shape: "tall" },
+  },
+  {
+    id: "photo-02",
+    category: "Elegance in Every Frame",
+    photo: { src: "/images/ruthina/gallery-01.jpg", alt: "RuthIna in a black printed dress against a peach wall, hand to her face, photographed from below", shape: "tall" },
+  },
+  {
+    id: "photo-03",
+    category: "The Many Faces of RuthIna",
+    photo: { src: "/images/ruthina/gallery-04.jpg", alt: "RuthIna with long braids covering her mouth with her hand, in warm yellow light", shape: "tall" },
+    caption: "caught mid-giggle",
+  },
+  {
+    id: "photo-04",
+    category: "Her Beautiful Moments",
+    photo: { src: "/images/ruthina/gallery-03.jpg", alt: "Selfie of RuthIna in a white top and patterned headband, outdoors", shape: "tall" },
+  },
+  {
+    id: "photo-05",
+    category: "Simply Being Herself",
+    photo: { src: "/images/ruthina/cover-1.jpg", alt: "Two childhood photos of RuthIna in a yellow dress", shape: "portrait" },
+    caption: "little RuthIna", // ✎ change if this isn't her
+  },
+  {
+    id: "photo-06",
+    category: "The Candid Collection",
+    photo: { src: "/images/ruthina/cover-2.jpg", alt: "RuthIna with long braids, smiling and waving at the camera", shape: "tall" },
+  },
+  {
+    id: "photo-07",
+    category: "Elegance in Every Frame",
+    photo: { src: "/images/ruthina/gallery-02.jpg", alt: "RuthIna in a white top under a grey sky, smiling with one hand raised", shape: "tall" },
+  },
+  {
+    id: "photo-08",
+    category: "The Many Faces of RuthIna",
+    photo: { src: "/images/ruthina/gallery-05.jpg", alt: "Black and white photo of RuthIna covering her mouth with her hand", shape: "tall" },
+    caption: "same giggle, in black & white",
+  },
 ];
