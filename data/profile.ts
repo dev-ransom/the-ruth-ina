@@ -26,7 +26,7 @@ export const profile: Profile = {
     placeholderLabel: "hero.jpg",
   },
   musicSrc: "/audio/music.mp3",
-  musicTitle: "A soft instrumental for her day",
+  musicTitle: "Volume of the Book · Moses Akoh ft. Theophilus Sunday",
 
   // ── Cover page of the scrapbook ──────────────────────────────
   cover: {
