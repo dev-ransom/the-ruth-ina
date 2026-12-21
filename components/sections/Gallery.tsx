@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Photo } from "@/components/ui/Photo";
 import { Lightbox } from "@/components/gallery/Lightbox";
+import { HomeMovie } from "@/components/gallery/HomeMovie";
 import { Tape, type TapeColor } from "@/components/ui/Scrap";
 
 const tapeColors: TapeColor[] = ["rose", "mustard", "sage", "sky"];
@@ -93,6 +94,8 @@ export function Gallery() {
               ))}
           </motion.ul>
         )}
+
+        <HomeMovie />
       </div>
 
       <Lightbox items={items} index={open} onClose={() => setOpen(null)} onIndex={setOpen} />

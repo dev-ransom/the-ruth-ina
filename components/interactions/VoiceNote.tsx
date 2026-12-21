@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Loader2, Mic, Pause, Play, RotateCcw } from "lucide-react";
 import { VOICE_PLAY_EVENT } from "@/components/layout/MusicPlayer";
 import { cn, formatTime } from "@/lib/utils";
@@ -18,6 +18,14 @@ export function VoiceNote({ src, label }: { src: string; label: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
+
+  // The file may fail (or load metadata) before React attaches its handlers; sync once on mount.
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (a.error || a.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) setStatus("error");
+    else if (a.readyState >= 1 && Number.isFinite(a.duration)) setDuration(a.duration);
+  }, []);
 
   // A gentle, deterministic "waveform" so it looks the same every visit.
   const bars = useMemo(
