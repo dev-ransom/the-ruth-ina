@@ -86,7 +86,7 @@ export function Invitation() {
         </div>
 
         {/* Photo collage */}
-        <div className="relative mx-auto w-full max-w-[30rem] pt-6 pb-10 [grid-area:photos] sm:pt-10">
+        <div className="relative mx-auto w-full max-w-[30rem] pt-6 pb-14 [grid-area:photos] sm:pt-10 sm:pb-10">
           <motion.div
             initial={{ opacity: 0, y: 30, rotate: -8 }}
             animate={{ opacity: 1, y: 0, rotate: -3 }}
@@ -127,7 +127,7 @@ export function Invitation() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 1.1, ease }}
-            className="absolute right-0 bottom-0 z-20 w-40 sm:w-44"
+            className="absolute -right-1 -bottom-8 z-20 w-36 sm:right-0 sm:bottom-0 sm:w-44"
           >
             <Note rotate={4} className="px-4 py-5">
               <p className="font-hand text-[1.4rem] leading-tight text-ink">{profile.cover.note}</p>
